@@ -1,0 +1,126 @@
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.winner-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.winner-card.animate-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stage-body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1c1b3a 0%, #0b0b14 60%, #050509 100%);
+    color: #f8f9fa;
+    height: 100vh;
+}
+
+.stage-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    padding: 4vw;
+}
+
+.stage-banner {
+    font-size: clamp(2rem, 4vw, 4.5rem);
+    letter-spacing: 0.4rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    padding: 1rem 2.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 203, 69, 0.9), rgba(255, 107, 107, 0.9));
+    box-shadow: 0 0 40px rgba(255, 200, 90, 0.35);
+}
+
+.stage-banner.rolling {
+    animation: glow 1.2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 20px rgba(255, 200, 90, 0.4);
+    }
+    to {
+        box-shadow: 0 0 60px rgba(255, 200, 90, 0.9);
+    }
+}
+
+.stage-status {
+    font-size: clamp(2.2rem, 5vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.stage-status.pulse {
+    animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+.stage-winner {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+.stage-winner.reveal {
+    animation: reveal 0.8s ease-out;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.stage-branch {
+    font-size: clamp(1.2rem, 2.6vw, 2.5rem);
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.2rem;
+}
+
+.winner-list {
+    max-height: 520px;
+    overflow-y: auto;
+}
